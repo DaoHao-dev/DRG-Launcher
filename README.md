@@ -1,47 +1,73 @@
-# DRG Launcher tiếng Việt · Puao v1.2.0
+# Puao Launcher for Deep Rock Galactic
 
-Launcher WPF không chính thức dành cho Deep Rock Galactic trên Windows 64-bit, bản Steam 27475788. Khi mở, ứng dụng tìm game trên máy và hiển thị từng tùy chọn cùng trạng thái hiện tại. Nếu chưa tìm thấy game, dùng **Chọn thư mục** để chọn thư mục Deep Rock Galactic hoặc FSD.
+Install Vietnamese text and fonts, manage subtitles, and launch Deep Rock Galactic through Steam. The launcher interface is in Vietnamese. This English guide includes the exact labels to look for.
 
-## Giao diện
+**[Download Puao Launcher v1.2.0 for Windows x64 (ZIP, 11.4 MB)](https://github.com/DaoHao-dev/DRG-Launcher/releases/download/v1.2.0/Puao-Launcher-v1.2.0-win-x64.zip)** · [All releases](https://github.com/DaoHao-dev/DRG-Launcher/releases)
 
-Ứng dụng đọc ảnh bìa `library_hero.jpg` và logo `logo.png` từ bộ nhớ đệm Steam của trò chơi 548430. Khi thiếu ảnh, ứng dụng hiển thị hình tinh thể và tên game vẽ bằng WPF. Kho mã nguồn không chứa ảnh hay logo của game.
+Use the launcher ZIP for a ready-to-run copy. GitHub’s **Source code** archives contain the project files for developers.
 
-Màn hình chính 708 × 350 hiển thị trạng thái Việt hóa và nút **Chơi qua Steam**. Nhấn **•••** để mở năm mục cài đặt, chọn thư mục, quét lại hoặc xem hướng dẫn. Nhấn **Esc** để đóng hộp thoại hoặc trở về màn hình chính. Kéo vùng ảnh bìa để di chuyển cửa sổ.
+![Puao Launcher showing the Vietnamese translation installed and the Steam play button](preview.png)
 
-## Biên dịch
+## Install the translation
 
-Trên Windows 64-bit có .NET Framework 4.8, mở PowerShell ở thư mục có `build.ps1` và chạy
+You need **Deep Rock Galactic on Steam, build 27475788**, 64-bit Windows, .NET Framework 4.8, and 2.8 GB of free space on the game drive. The launcher is unsigned.
+
+1. Start the game once, set its language to **English**, then close it. Back up your saves.
+2. Extract the downloaded ZIP and open **Puao Launcher.exe**. If prompted, click **Chọn thư mục** and select the `Deep Rock Galactic` folder or its `FSD` subfolder.
+3. Open **•••** and click **Cài Việt hóa**. Wait for the installation to finish, then click **Cài phông chữ** for Vietnamese accents.
+4. Press **Esc** to return. **Đã cài Việt hóa** means the translation is installed. Click **Chơi qua Steam** to play.
+
+The patch edits the English text in the game archive. Keep the in-game language set to English. The translation uses VinAI Translate and changes 15,454 text entries. Some lines remain in English. Voice acting and artwork are unchanged.
+
+## Optional settings
+
+Open **•••** with the game closed. Each setting works independently.
+
+| Menu label | What it does |
+| --- | --- |
+| Phụ đề hội thoại | Turns dialogue subtitles on or off. |
+| Trang phục & skin | Creates a separate `ThuSkin` save slot for trying cosmetics. Steam Cloud may sync the slot. Paid DLC stays locked. |
+| Phòng 6 người | Offers an experimental six-player lobby using DRGToSau and [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0). |
+
+**Experimental co-op** requires a third-party loader that runs with the game. Review the installation prompt before continuing. The host presses **Ctrl + F6** at the Space Rig before creating a friends-only lobby. **Shift + F6** restores the previous limit for that session. Six simultaneous players have yet to be verified. Avoid using this feature with More Players Balanced.
+
+## Undo changes or troubleshoot
+
+- **Restore English and the original fonts** by selecting **Về tiếng Anh** and **Về font gốc** with the game closed.
+- **Disable co-op** by selecting **Tắt co-op**. Return to your original save in the game's save manager if you used the cosmetics slot.
+- **After a Steam update**, click **Quét lại** to rescan. Updates and file verification may reset the translation. If the build no longer matches, wait for a compatible release.
+- The launcher stores backups in `FSD\Saved\DRGLauncher\Backup`.
+
+<details>
+<summary>Verify the ZIP download</summary>
+
+Run this command in PowerShell from your downloads folder.
+
+```powershell
+Get-FileHash .\Puao-Launcher-v1.2.0-win-x64.zip -Algorithm SHA256
+```
+
+Expected SHA-256 for v1.2.0
+
+```text
+3e76f07887c3617bf7b365af29dd0f5467d6451cdbb92c12eb539149783d0254
+```
+</details>
+
+<details>
+<summary>Build from source</summary>
+
+On 64-bit Windows with .NET Framework 4.8, run the following command in the repository folder.
 
 ```powershell
 .\build.ps1 -Test
 ```
 
-Mở `out\public\DRG Launcher.exe`. Tham số `-Test` kiểm tra màn hình chính, năm mục cài đặt, các hộp thoại khả dụng và nút quay lại. Ảnh `preview.png`, `settings.png` và `fallback.png` được tạo bên cạnh tệp EXE. Kiểm tra này không mở game hay xác nhận các thay đổi trong game.
+The script builds `out\public\DRG Launcher.exe` and checks the home screen, settings, and dialogs without changing your game. The source-only build can launch the game and manage subtitles. Translation, fonts, and cosmetics require additional resources. Co-op requires a compatible UE4SS installation.
 
-| Tính năng | Bản biên dịch từ kho Git |
-| --- | --- |
-| Tìm và mở game, hiển thị ảnh Steam | Có |
-| Phụ đề hội thoại | Có, khi đã có cấu hình phù hợp |
-| Việt hóa trực tiếp và phông tiếng Việt | Cần gói dữ liệu riêng `pack.gz` |
-| Tạo ô bản lưu để thử trang phục | Cần `wardrobe.gz`. Không mở DLC trả phí |
-| Phòng 6 người | Thử nghiệm, yêu cầu [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) tương thích. Chưa kiểm chứng đủ 6 người |
+If you maintain the matching `pack.gz`, `wardrobe.gz`, and `runtime.zip` files, pass their directory with `-DataDir`. The script checks their hashes before producing the full build in `out\local`.
+</details>
 
-## Bản cá nhân
+---
 
-Nếu bạn đã có đúng ba tệp `pack.gz`, `wardrobe.gz` và `runtime.zip` trong thư mục riêng bên cạnh kho Git, có thể chạy
-
-```powershell
-.\build.ps1 -DataDir ..\DRG-Launcher-src -Test
-```
-
-Script kiểm tra SHA-256 của từng tệp rồi tạo `out\local\DRG Launcher.exe`. Các tệp này không được tải tự động. Bản cá nhân có tùy chọn cài UE4SS 4.0.0 kèm tập lệnh co-op. Giấy phép UE4SS nằm trong [LICENSE-UE4SS.txt](LICENSE-UE4SS.txt).
-
-## Lưu ý khi sử dụng
-
-- Thoát game và sao lưu tiến trình trước khi thay đổi. Các bản sao lưu do launcher tạo nằm ở `FSD\Saved\DRGLauncher\Backup`.
-- Khi dùng Việt hóa, để ngôn ngữ trong game là English. Bản dịch có dùng dịch máy, còn một số đoạn tiếng Anh. Cần tối thiểu 2,8 GB trống khi đổi bản dịch hoặc phông. Steam có thể khôi phục tệp gốc khi cập nhật game.
-- Sau khi cài co-op, chủ phòng nhấn Ctrl + F6 tại trạm trước khi mở phòng bạn bè. Shift + F6 khôi phục giới hạn cũ trong phiên. Tránh dùng đồng thời với More Players Balanced.
-
-## Chia sẻ mã nguồn
-
-Chỉ đưa nội dung của kho mã nguồn này lên GitHub. Thư mục `out` và dữ liệu cá nhân đã được loại khỏi Git bằng danh sách cho phép trong `.gitignore`. Nếu thêm tệp mã nguồn mới, cập nhật danh sách đó và kiểm tra bằng `git status` cùng `git ls-files`. Không đính kèm bản lưu, dữ liệu game hoặc bản biên dịch cá nhân vào bản phát hành.
+Unofficial project by **Puao**. Deep Rock Galactic is required and sold separately. The launcher reads artwork from your local Steam library. The download includes the [UE4SS license](LICENSE-UE4SS.txt) and the font licenses for Oswald and Tektur.
